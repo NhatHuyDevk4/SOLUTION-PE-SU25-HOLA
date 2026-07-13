@@ -1,34 +1,30 @@
 import axios from "axios";
 
 
-const getListMovies = async () => {
-    const response = await axios.get('http://localhost:9999/movies');
+const getListDepartments = async () => {
+    const response = await axios.get('http://localhost:9999/departments');
     return response.data;
 }
 
-const getListUsers = async () => {
-    const response = await axios.get('http://localhost:9999/users');
+const getListEmployees = async () => {
+    const response = await axios.get('http://localhost:9999/employees');
     return response.data;
 }
 
-const getListBookings = async () => {
-    const response = await axios.get('http://localhost:9999/bookings');
+const getListProjects = async () => {
+    const response = await axios.get('http://localhost:9999/projects');
     return response.data;
 }
 
-const createBooking = async (booking) => {
-    const response = await axios.post('http://localhost:9999/bookings', booking);
+const getListWorkOns = async () => {
+    const response = await axios.get('http://localhost:9999/workons');
     return response.data;
 }
 
-const increaseBooked = async (movieId, data) => {
-    const response = await axios.patch(`http://localhost:9999/movies/${movieId}`, data);
+const createWorkOn = async (workOnData) => {
+    const response = await axios.post('http://localhost:9999/workons', workOnData);
     return response.data;
 }
 
-const findMovieById = async (movieId) => {
-    const response = await axios.get(`http://localhost:9999/movies/${movieId}`);
-    return response.data;
-}
 
-export { getListMovies, getListUsers, getListBookings, createBooking, increaseBooked, findMovieById };
+export { getListDepartments, getListEmployees, getListProjects, getListWorkOns, createWorkOn };
